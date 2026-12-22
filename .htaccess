@@ -1,0 +1,96 @@
+# ==============================================================================
+# ARTECH DESIGN WEBSITE (Aspirations Architects Engineers)
+# ROOT WEBSERVER CONFIGURATION (.htaccess)
+# ==============================================================================
+
+# Production-only canonical redirects and private path protection
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect only the production domain; localhost and other local hosts are untouched.
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?arkitect\.in(?::(?:80|443))?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://arkitect.in%{REQUEST_URI} [R=301,L,NE]
+
+    # Use the apex hostname as the canonical production host.
+    RewriteCond %{HTTP_HOST} ^www\.arkitect\.in(?::(?:80|443))?$ [NC]
+    RewriteRule ^ https://arkitect.in%{REQUEST_URI} [R=301,L,NE]
+
+    # Keep source-control metadata and local audit utilities out of the web root.
+    RewriteRule (^|/)\.(git|svn|hg)(/|$) - [F,L,NC]
+    RewriteRule ^scratch(?:/|$) - [F,L,NC]
+
+    # Only the documented contact API endpoints are public under /backend/.
+    RewriteRule ^backend/(?!api/(?:contact|contact-submit)\.php$) - [F,L,NC]
+</IfModule>
+
+# Use the correct error-document URL for the production document root and XAMPP subfolder.
+ErrorDocument 404 /404.html
+<If "%{HTTP_HOST} =~ m#(?i)^(localhost|127\.0\.0\.1)(?::[0-9]+)?$#">
+    ErrorDocument 404 /arkitect/404.html
+</If>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Prevent directory listings.
+Options -Indexes
+
+# Block access to hidden files and sensitive dotfiles
+<FilesMatch "(?i)^\.(env|git|htaccess|gitignore|htpasswd|user\.ini|ds_store)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Browser Caching & Performance Optimization
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+
+    # Images & Favicons
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+
+    # Video
+    ExpiresByType video/mp4 "access plus 1 month"
+
+    # Fonts
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+
+    # CSS & JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+
+    # HTML
+    ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+# Keep the sitemap and crawler directives fresh without changing general asset caching.
+<FilesMatch "^(sitemap\.xml|robots\.txt)$">
+    <IfModule mod_expires.c>
+        ExpiresDefault "access plus 1 day"
+    </IfModule>
+    <IfModule mod_headers.c>
+        Header set Cache-Control "public, max-age=86400"
+    </IfModule>
+</FilesMatch>
+
+# Gzip / Deflate Compression
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE text/html text/plain text/xml application/xml text/css application/javascript application/json image/svg+xml
+    </IfModule>
+</IfModule>

@@ -1,0 +1,282 @@
+# Project Image Inventory
+
+Generated: 2026-12-17 17:32:28 +0530
+
+## Summary
+
+- Total files discovered recursively: 229
+- Raster images validated and included: 221
+- Excluded non-raster files: 8
+- Duplicate raster files by SHA-256: 0
+- Invalid raster images: 0 (all raster files decoded successfully with Windows System.Drawing)
+- Missing image paths: 0
+
+## Category Counts
+
+- Healthcare: 111
+- Residential: 66
+- Commercial: 39
+- Hospitality: 2
+- Industrial: 3
+- Institutional: 0
+
+## Included Images
+
+- `assets/images/project-images/Commercial/Dr Balaji Elevation View 1 option 2 text.jpg` | **Dr Balaji Elevation View 1 option 2** | Commercial | 3600x2400
+- `assets/images/project-images/Commercial/Dr Balaji Elevation View 2 option 2 text.jpg` | **Dr Balaji Elevation View 2 option 2** | Commercial | 3600x2400
+- `assets/images/project-images/Commercial/Queen's Circle.jpg` | **Queen's Circle** | Commercial | 2700x1800
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Medway Villupuram/Consulting Room View 1 text.jpg` | **Medway Villupuram — Consulting Room View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Medway Villupuram/Consulting Room View 2 text.jpg` | **Medway Villupuram — Consulting Room View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Medway Villupuram/Corridor text.jpg` | **Medway Villupuram — Corridor** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Medway Villupuram/first floor Lobby view 1 text.jpg` | **Medway Villupuram — first floor Lobby view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Medway Villupuram/first floor Lobby view 2 text.jpg` | **Medway Villupuram — first floor Lobby view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Medway Villupuram/first floor Lobby view 3 text.jpg` | **Medway Villupuram — first floor Lobby view 3** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Medway Villupuram/Ground Floor Lobby View 1 text.jpg` | **Medway Villupuram — Ground Floor Lobby View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Medway Villupuram/Ground Floor Lobby View 2 text.jpg` | **Medway Villupuram — Ground Floor Lobby View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Medway Villupuram/Ground Floor Lobby View 3 text.jpg` | **Medway Villupuram — Ground Floor Lobby View 3** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Medway Villupuram/Twin Sharing Room 1  View 1 text.jpg` | **Medway Villupuram — Twin Sharing Room 1 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Narbhavi Hospital/MICU view 1 text.jpg.jpeg` | **Narbhavi Hospital — MICU view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Narbhavi Hospital/MICU view 2 text.jpg.jpeg` | **Narbhavi Hospital — MICU view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Narbhavi Hospital/Reception & waiting lobby view 1 text.jpg` | **Narbhavi Hospital — Reception & waiting lobby view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Narbhavi Hospital/Reception & waiting lobby view 2 text.jpg` | **Narbhavi Hospital — Reception & waiting lobby view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Narbhavi Hospital/Reception & waiting lobby view 3  text.jpg` | **Narbhavi Hospital — Reception & waiting lobby view 3** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Narbhavi Hospital/Single room 1.jpg` | **Narbhavi Hospital — Single room 1** | Healthcare | 4800x3584
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Narbhavi Hospital/Single room 2.png` | **Narbhavi Hospital — Single room 2** | Healthcare | 4800x3584
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Narbhavi Hospital/triple  sharing view 1 text.jpg.jpeg` | **Narbhavi Hospital — triple sharing view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Narbhavi Hospital/triple  sharing view 2 text.jpg.jpeg` | **Narbhavi Hospital — triple sharing view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Cath Lab/Poweel and sky Text.jpg` | **Promed Hospital ECR — Poweel and sky** | Healthcare | 1200x1800
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Cath Lab/Powell and Inari Text.jpg` | **Promed Hospital ECR — Powell and Inari** | Healthcare | 1200x1800
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Cath Lab/Salt and sky  Text.jpg` | **Promed Hospital ECR — Salt and sky** | Healthcare | 1200x1800
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/ICU  kruger & salt  text.jpg` | **Promed Hospital ECR — ICU kruger & salt** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/ICU  Salt & Kruger Text.jpg` | **Promed Hospital ECR — ICU Salt & Kruger** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Lift Lobby  text.jpg` | **Promed Hospital ECR — Lift Lobby** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Private Room 1  View 1  text.jpg` | **Promed Hospital ECR — Private Room 1 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Private Room 1  View 2 text.jpg` | **Promed Hospital ECR — Private Room 1 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Private Room 2  View 1  Text.jpg` | **Promed Hospital ECR — Private Room 2 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Private Room 2  View 2  Text.jpg` | **Promed Hospital ECR — Private Room 2 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Private Room 3  View 1  Text.jpg` | **Promed Hospital ECR — Private Room 3 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Private Room 3  View 2 text.jpg` | **Promed Hospital ECR — Private Room 3 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Private Room 4 View 1 Text.jpg` | **Promed Hospital ECR — Private Room 4 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Private Room 4 View 2 Text.jpg` | **Promed Hospital ECR — Private Room 4 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Semi Private Room 1  View 1 text.jpg` | **Promed Hospital ECR — Semi Private Room 1 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Semi Private Room 1  View 2 Text.jpg` | **Promed Hospital ECR — Semi Private Room 1 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Semi Private Room 2  View 1 Text.jpg` | **Promed Hospital ECR — Semi Private Room 2 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Semi Private Room 2  View 2 Text.jpg` | **Promed Hospital ECR — Semi Private Room 2 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/2rd Floor  NICU - 1   View 1.jpg` | **RELA Hospital — 2rd Floor NICU - 1 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/2rd Floor  NICU - 1   View 2.jpg` | **RELA Hospital — 2rd Floor NICU - 1 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/2rd Floor PICU - 1   View 1.jpg` | **RELA Hospital — 2rd Floor PICU - 1 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/2rd Floor PICU - 1   View 2.jpg` | **RELA Hospital — 2rd Floor PICU - 1 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/3rd Floor ICU - 1   View 1.jpg` | **RELA Hospital — 3rd Floor ICU - 1 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/3rd Floor ICU - 1   View 2.jpg` | **RELA Hospital — 3rd Floor ICU - 1 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/3rd Floor ICU - 2   View 1.jpg` | **RELA Hospital — 3rd Floor ICU - 2 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/3rd Floor ICU - 2   View 2.jpg` | **RELA Hospital — 3rd Floor ICU - 2 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/4th floor lobby view 1.jpg` | **RELA Hospital — 4th floor lobby view 1** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/4th floor lobby view 2.jpg` | **RELA Hospital — 4th floor lobby view 2** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/4th floor lobby view 4.jpg` | **RELA Hospital — 4th floor lobby view 4** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/4th floor lobby view 5.jpg` | **RELA Hospital — 4th floor lobby view 5** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/5th floor lobby view 1.jpg` | **RELA Hospital — 5th floor lobby view 1** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/5th floor lobby view 2.jpg` | **RELA Hospital — 5th floor lobby view 2** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Account Room View 1 Text.jpg` | **RELA Hospital — Account Room View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/cafiteria view 1.jpg` | **RELA Hospital — cafiteria view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Conference Room View 1.jpg` | **RELA Hospital — Conference Room View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Conference Room View 2.jpg` | **RELA Hospital — Conference Room View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/consult room 2  view 1 text.jpg` | **RELA Hospital — consult room 2 view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/consult room 2  view 2 text.jpg` | **RELA Hospital — consult room 2 view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/consult room 3  view 2 text.jpg` | **RELA Hospital — consult room 3 view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Consult room 3 view 1 text.jpg` | **RELA Hospital — Consult room 3 view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/consult room 4 view 1 text.jpg` | **RELA Hospital — consult room 4 view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/consult room 4 view 2 text.jpg` | **RELA Hospital — consult room 4 view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/consult room 5  view 1 text.jpg` | **RELA Hospital — consult room 5 view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/consult room 5  view 2 text.jpg` | **RELA Hospital — consult room 5 view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/consulting room 1 view 1 Text.jpg` | **RELA Hospital — consulting room 1 view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/consulting room 1 view 2 text.jpg` | **RELA Hospital — consulting room 1 view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Day Care Lobby view 6.jpg` | **RELA Hospital — Day Care Lobby view 6** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Deep Blue Sea  OT - 1.jpg` | **RELA Hospital — Deep Blue Sea OT - 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Double Room 1 & 3      view 1.jpg` | **RELA Hospital — Double Room 1 & 3 view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Double Room 1 & 3      view 2.jpg` | **RELA Hospital — Double Room 1 & 3 view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Double room 6 view - 1.jpg` | **RELA Hospital — Double room 6 view - 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Double room 6 view - 2.jpg` | **RELA Hospital — Double room 6 view - 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Double room 6 view - 3.jpg` | **RELA Hospital — Double room 6 view - 3** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Double room 6 view - 4.jpg` | **RELA Hospital — Double room 6 view - 4** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Emergency ward view 1.jpg` | **RELA Hospital — Emergency ward view 1** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Emergency ward view 2.jpg` | **RELA Hospital — Emergency ward view 2** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Emergency ward view 3.jpg` | **RELA Hospital — Emergency ward view 3** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Emergency ward view 4.jpg` | **RELA Hospital — Emergency ward view 4** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/General ward  view 1.jpg` | **RELA Hospital — General ward view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/General ward  view 2.jpg` | **RELA Hospital — General ward view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/General ward  view 3.jpg` | **RELA Hospital — General ward view 3** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Labour 1  view 1.jpg` | **RELA Hospital — Labour 1 view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Labour 1  view 2.jpg` | **RELA Hospital — Labour 1 view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Labour 2  view 1.jpg` | **RELA Hospital — Labour 2 view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Labour 2  view 2.jpg` | **RELA Hospital — Labour 2 view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Master Health Check Up  view 1 Text.jpg` | **RELA Hospital — Master Health Check Up view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Master Health Check Up  view 2 text.jpg` | **RELA Hospital — Master Health Check Up view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Master Health Check Up  view 3 Text.jpg` | **RELA Hospital — Master Health Check Up view 3** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/OP consulting Waiting Lobby view 1.jpg` | **RELA Hospital — OP consulting Waiting Lobby view 1** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/OP consulting Waiting Lobby view 2.jpg` | **RELA Hospital — OP consulting Waiting Lobby view 2** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/ot - 2.jpg` | **RELA Hospital — ot - 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/ot - 3.jpg` | **RELA Hospital — ot - 3** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Phelebotomy waiting lobby.jpg` | **RELA Hospital — Phelebotomy waiting lobby** | Healthcare | 7200x4800
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Physiotherphy rehabilation view 1.jpg` | **RELA Hospital — Physiotherphy rehabilation view 1** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Physiotherphy Waiting Lobby view 1.jpg` | **RELA Hospital — Physiotherphy Waiting Lobby view 1** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Physiotherphy Waiting Lobby view 2.jpg` | **RELA Hospital — Physiotherphy Waiting Lobby view 2** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Ramp complex  Private Room 1  Option 1  View 1.jpg` | **RELA Hospital — Ramp complex Private Room 1 Option 1 View 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Ramp complex  Private Room 1  Option 1  View 2.jpg` | **RELA Hospital — Ramp complex Private Room 1 Option 1 View 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Reception ceiling.jpg` | **RELA Hospital — Reception ceiling** | Healthcare | 1800x1200
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Single room 1 & 4   view 1.jpg` | **RELA Hospital — Single room 1 & 4 view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Single room 1 & 4   view 2.jpg` | **RELA Hospital — Single room 1 & 4 view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Single Room 3 & 6    view 1.jpg` | **RELA Hospital — Single Room 3 & 6 view 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Single Room 3 & 6    view 2.jpg` | **RELA Hospital — Single Room 3 & 6 view 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Ultra Sound Scan View 3.jpg` | **RELA Hospital — Ultra Sound Scan View 3** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/Ultra Sound Scan View 4.jpg` | **RELA Hospital — Ultra Sound Scan View 4** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Medway Hospital Elevation (1).jpg` | **Medway Hospital Elevation (1)** | Healthcare | 2400x3600
+- `assets/images/project-images/Healthcare/Medway Hospital Elevation (2).jpg` | **Medway Hospital Elevation (2)** | Healthcare | 2400x3600
+- `assets/images/project-images/Healthcare/Narbhavi Hospital Kanchipuram Elevation 1.jpg` | **Narbhavi Hospital Kanchipuram Elevation 1** | Healthcare | 5130x3426
+- `assets/images/project-images/Healthcare/Narbhavi Hospital Kanchipuram Elevation 2.jpg` | **Narbhavi Hospital Kanchipuram Elevation 2** | Healthcare | 5400x3600
+- `assets/images/project-images/Healthcare/Portico Option 1  Text.jpg` | **Healthcare Project — Portico Option 1** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Portico Option 2  Text.jpg` | **Healthcare Project — Portico Option 2** | Healthcare | 3600x2400
+- `assets/images/project-images/Healthcare/Rela Elevation  v1.jpg` | **Rela Elevation v1** | Healthcare | 1600x1000
+- `assets/images/project-images/Hospitality/ITDC Pondichery/BED ROOM-104 VIEW-1.jpg` | **ITDC Pondichery — BED ROOM-104 VIEW-1** | Hospitality | 1050x900
+- `assets/images/project-images/Hospitality/ITDC Pondichery/BED ROOM-104 VIEW-2.jpg` | **ITDC Pondichery — BED ROOM-104 VIEW-2** | Hospitality | 1050x900
+- `assets/images/project-images/Industrial/Aarux Pharma-Dindugal.jpg` | **Aarux Pharma-Dindugal** | Industrial | 3600x2400
+- `assets/images/project-images/Industrial/Arux Pharma -Dindugal 2.jpg` | **Arux Pharma -Dindugal 2** | Industrial | 3600x2400
+- `assets/images/project-images/Industrial/JK Generators.jpg` | **JK Generators** | Industrial | 3600x1400
+- `assets/images/project-images/Office Interiors/First Floor/Account Room View 1.jpg` | **Office Interior — Account Room View 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Account Room View 2.jpg` | **Office Interior — Account Room View 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Department 1.jpg` | **Office Interior — Department 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Department 2.jpg` | **Office Interior — Department 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Department 3.jpg` | **Office Interior — Department 3** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Department 4.jpg` | **Office Interior — Department 4** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Department Lobby.jpg` | **Office Interior — Department Lobby** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Discussion Room 1 View 1 t.jpg` | **Office Interior — Discussion Room 1 View 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Discussion Room 1 View 2 t.jpg` | **Office Interior — Discussion Room 1 View 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Discussion Room 2 View 1 t.jpg` | **Office Interior — Discussion Room 2 View 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Discussion Room 2 View 2 t.jpg` | **Office Interior — Discussion Room 2 View 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/MD Room 1  view 1.jpg` | **Office Interior — MD Room 1 view 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/MD Room 1  view 2.jpg` | **Office Interior — MD Room 1 view 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/MD Room 2 view 1 t.jpg` | **Office Interior — MD Room 2 view 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/MD Room 2 view 2 t.jpg` | **Office Interior — MD Room 2 view 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/MD Room Lobby.jpg` | **Office Interior — MD Room Lobby** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Reception view 1.jpg` | **Office Interior — Reception view 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Reception view 2.jpg` | **Office Interior — Reception view 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Reception view 3.jpg` | **Office Interior — Reception view 3** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Reception view 4.jpg` | **Office Interior — Reception view 4** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/First Floor/Toilet Lobby.jpg` | **Office Interior — Toilet Lobby** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Ground Floor/Entrance Waiting Lobby view 1.jpg` | **Office Interior — Entrance Waiting Lobby view 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Ground Floor/Entrance Waiting Lobby view 2.jpg` | **Office Interior — Entrance Waiting Lobby view 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Ground Floor/Entrance Waiting Lobby view 3.jpg` | **Office Interior — Entrance Waiting Lobby view 3** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Ground Floor/Lift Lobby View 1.jpg` | **Office Interior — Lift Lobby View 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Ground Floor/Lift Lobby View 2.jpg` | **Office Interior — Lift Lobby View 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Ground Floor/Lift Lobby View 3.jpg` | **Office Interior — Lift Lobby View 3** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Second Floor/Board Room View 1.jpg` | **Office Interior — Board Room View 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Second Floor/Board Room View 2.jpg` | **Office Interior — Board Room View 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Second Floor/open office view 1 t.jpg` | **Office Interior — open office view 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Second Floor/open office view 2 t.jpg` | **Office Interior — open office view 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Second Floor/Second Floor Semi coverd area view 1.jpg` | **Office Interior — Second Floor Semi coverd area view 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Second Floor/Second Floor Semi coverd area view 2.jpg` | **Office Interior — Second Floor Semi coverd area view 2** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Second Floor/Second Floor Semi coverd area view 3.jpg` | **Office Interior — Second Floor Semi coverd area view 3** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Second Floor/Staff Dining view 1.jpg` | **Office Interior — Staff Dining view 1** | Commercial | 3600x2400
+- `assets/images/project-images/Office Interiors/Second Floor/Staff Dining view 2.jpg` | **Office Interior — Staff Dining view 2** | Commercial | 3600x2400
+- `assets/images/project-images/Residence/1 (1).jpg` | **1 (1)** | Residential | 2400x1600
+- `assets/images/project-images/Residence/Dr.Gnaneshwar residence 1.jpg` | **Dr.Gnaneshwar residence 1** | Residential | 3600x2400
+- `assets/images/project-images/Residence/Dr.Gnaneshwar residence 2.jpg` | **Dr.Gnaneshwar residence 2** | Residential | 3600x2400
+- `assets/images/project-images/Residence/Farm House final  Text.jpg` | **Farm House final** | Residential | 5400x3600
+- `assets/images/project-images/Residence/Mr.Durai manikandan residence 2.jpg` | **Mr.Durai manikandan residence 2** | Residential | 3600x2400
+- `assets/images/project-images/Residence/Mr.Durimanikandan residence 1.jpg` | **Mr.Durimanikandan residence 1** | Residential | 3600x2400
+- `assets/images/project-images/Residence/Mr.Jaykumar residence.jpg` | **Mr.Jaykumar residence** | Residential | 2400x1600
+- `assets/images/project-images/Residence/Mr.Parthasarathy residence.jpg` | **Mr.Parthasarathy residence** | Residential | 2100x1400
+- `assets/images/project-images/Residence/Mr.Sivareddy residence.jpg` | **Mr.Sivareddy residence** | Residential | 5400x3600
+- `assets/images/project-images/Residence/Single  View1  Option 1 Text.jpg` | **Single View1 Option 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Bed Room 1  view 1 new.jpg` | **Dr.Masthan Residence-Triplicane — Bed Room 1 view 1 new** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Bed Room 1  view 1.jpg` | **Dr.Masthan Residence-Triplicane — Bed Room 1 view 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Bed Room 1  view 2 new.jpg` | **Dr.Masthan Residence-Triplicane — Bed Room 1 view 2 new** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Bed Room 1  view 2.jpg` | **Dr.Masthan Residence-Triplicane — Bed Room 1 view 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Bed Room 2  view 1.jpg` | **Dr.Masthan Residence-Triplicane — Bed Room 2 view 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Bed Room 2  view 2.jpg` | **Dr.Masthan Residence-Triplicane — Bed Room 2 view 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Bed Room 3  view 1.jpg` | **Dr.Masthan Residence-Triplicane — Bed Room 3 view 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Bed Room 3  view 2.jpg` | **Dr.Masthan Residence-Triplicane — Bed Room 3 view 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Dining Room view 1 text.jpg` | **Dr.Masthan Residence-Triplicane — Dining Room view 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Dining Room view 2  text.jpg` | **Dr.Masthan Residence-Triplicane — Dining Room view 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Living Room View 1 text.jpg` | **Dr.Masthan Residence-Triplicane — Living Room View 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Living Room View 2  text.jpg` | **Dr.Masthan Residence-Triplicane — Living Room View 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Living Room View 3  text.jpg` | **Dr.Masthan Residence-Triplicane — Living Room View 3** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Study Room view 1.jpg` | **Dr.Masthan Residence-Triplicane — Study Room view 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Study Room view 2.jpg` | **Dr.Masthan Residence-Triplicane — Study Room view 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Toilet 1  View 1.jpg` | **Dr.Masthan Residence-Triplicane — Toilet 1 View 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Toilet 1  View 2.jpg` | **Dr.Masthan Residence-Triplicane — Toilet 1 View 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Toilet 2  View 1.jpg` | **Dr.Masthan Residence-Triplicane — Toilet 2 View 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Toilet 2  View 2.jpg` | **Dr.Masthan Residence-Triplicane — Toilet 2 View 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Toilet 3 view 1.jpg` | **Dr.Masthan Residence-Triplicane — Toilet 3 view 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Toilet 3 view 2.jpg` | **Dr.Masthan Residence-Triplicane — Toilet 3 view 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Daughter Bedroom view 1 text.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Daughter Bedroom view 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Daughter Bedroom view 2 text.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Daughter Bedroom view 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Dining & Kitchen view 1.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Dining & Kitchen view 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Dining & Kitchen view 2.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Dining & Kitchen view 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Dining & Kitchen view 3.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Dining & Kitchen view 3** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Dining & Kitchen view 4.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Dining & Kitchen view 4** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/First Floor Living Room View 1 option 1.jpg` | **Mr.Durai Manikandan residence-Ramapuram — First Floor Living Room View 1 option 1** | Residential | 1800x1200
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/First Floor Living Room View 2 option 1.jpg` | **Mr.Durai Manikandan residence-Ramapuram — First Floor Living Room View 2 option 1** | Residential | 1800x1200
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/GF Guest Bedroom View 1 Text.jpg` | **Mr.Durai Manikandan residence-Ramapuram — GF Guest Bedroom View 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/GF Guest Bedroom View 2 Text.jpg` | **Mr.Durai Manikandan residence-Ramapuram — GF Guest Bedroom View 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Ground Flor Living and Dining  view 1.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Ground Flor Living and Dining view 1** | Residential | 1800x1200
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Ground Flor Living and Dining  view 2.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Ground Flor Living and Dining view 2** | Residential | 1800x1200
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Ground Flor Living and Dining  view 3.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Ground Flor Living and Dining view 3** | Residential | 1800x1200
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Master Bedroom View 1 Text.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Master Bedroom View 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Master Bedroom View 2 Text.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Master Bedroom View 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Second Floor  Gym View 1.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Second Floor Gym View 1** | Residential | 1800x1200
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Second Floor  Gym View 2.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Second Floor Gym View 2** | Residential | 1800x1200
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Sons Bedroom View 1 Text.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Sons Bedroom View 1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Mr.Durai Manikandan residence-Ramapuram/Sons Bedroom View 2 Text.jpg` | **Mr.Durai Manikandan residence-Ramapuram — Sons Bedroom View 2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Ramadhar Apt/Bed Room2 c1.jpg` | **Ramadhar Apt — Bed Room2 c1** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Ramadhar Apt/Foyer c2.jpg` | **Ramadhar Apt — Foyer c2** | Residential | 3600x2400
+- `assets/images/project-images/Residential Interiors/Ramadhar Apt/Master Bed Room c3.jpg` | **Ramadhar Apt — Master Bed Room c3** | Residential | 3600x2400
+- `assets/images/project-images/Small Apartments/Abhimanyu Garden View 1.jpg` | **Abhimanyu Garden View 1** | Residential | 5400x3600
+- `assets/images/project-images/Small Apartments/Abhimanyu Garden View 2.jpg` | **Abhimanyu Garden View 2** | Residential | 5400x3600
+- `assets/images/project-images/Small Apartments/Acacia Valasaravakkam.jpg` | **Acacia Valasaravakkam** | Residential | 3600x2400
+- `assets/images/project-images/Small Apartments/Final  1.jpg` | **Final 1** | Residential | 3000x2000
+- `assets/images/project-images/Small Apartments/jk gen view 1 text.jpg` | **jk gen view 1** | Residential | 2400x3600
+- `assets/images/project-images/Small Apartments/Kanathur 2.jpg` | **Kanathur 2** | Residential | 5400x3600
+- `assets/images/project-images/Small Apartments/Kanathur1.jpg` | **Kanathur1** | Residential | 5400x3600
+- `assets/images/project-images/Small Apartments/Kanthur 5 floors.jpg` | **Kanthur 5 floors** | Residential | 5400x3600
+- `assets/images/project-images/Small Apartments/Malles Kodambakkam.jpg` | **Malles Kodambakkam** | Residential | 3000x2000
+- `assets/images/project-images/Small Apartments/Porur Elevation Front measurement.jpg` | **Porur Elevation Front measurement** | Residential | 3600x2400
+- `assets/images/project-images/Small Apartments/Porur Garden View 1.jpg` | **Porur Garden View 1** | Residential | 3600x2400
+- `assets/images/project-images/Small Apartments/Porur Garden View 3.jpg` | **Porur Garden View 3** | Residential | 3600x2400
+- `assets/images/project-images/Small Apartments/view 2  text.jpg` | **view 2** | Residential | 5400x3600
+
+## Review Inventory
+
+These image filenames are generic. Their category is inferred from the containing project folder; confirm a more specific project title from the image if desired. They are included in the gallery and are not omitted.
+
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/2rd Floor  NICU - 1   View 1.jpg` | Current title: **RELA Hospital — 2rd Floor NICU - 1 View 1** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/2rd Floor  NICU - 1   View 2.jpg` | Current title: **RELA Hospital — 2rd Floor NICU - 1 View 2** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/2rd Floor PICU - 1   View 1.jpg` | Current title: **RELA Hospital — 2rd Floor PICU - 1 View 1** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/2rd Floor PICU - 1   View 2.jpg` | Current title: **RELA Hospital — 2rd Floor PICU - 1 View 2** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/3rd Floor ICU - 1   View 1.jpg` | Current title: **RELA Hospital — 3rd Floor ICU - 1 View 1** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/3rd Floor ICU - 1   View 2.jpg` | Current title: **RELA Hospital — 3rd Floor ICU - 1 View 2** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/3rd Floor ICU - 2   View 1.jpg` | Current title: **RELA Hospital — 3rd Floor ICU - 2 View 1** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/3rd Floor ICU - 2   View 2.jpg` | Current title: **RELA Hospital — 3rd Floor ICU - 2 View 2** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/4th floor lobby view 1.jpg` | Current title: **RELA Hospital — 4th floor lobby view 1** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/4th floor lobby view 2.jpg` | Current title: **RELA Hospital — 4th floor lobby view 2** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/4th floor lobby view 4.jpg` | Current title: **RELA Hospital — 4th floor lobby view 4** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/4th floor lobby view 5.jpg` | Current title: **RELA Hospital — 4th floor lobby view 5** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/5th floor lobby view 1.jpg` | Current title: **RELA Hospital — 5th floor lobby view 1** | Category: Healthcare
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Rela hospital Interiors/5th floor lobby view 2.jpg` | Current title: **RELA Hospital — 5th floor lobby view 2** | Category: Healthcare
+- `assets/images/project-images/Residence/1 (1).jpg` | Current title: **1 (1)** | Category: Residential
+- `assets/images/project-images/Small Apartments/Final  1.jpg` | Current title: **Final 1** | Category: Residential
+- `assets/images/project-images/Small Apartments/view 2  text.jpg` | Current title: **view 2** | Category: Residential
+
+## Excluded Files
+
+- `assets/images/project-images/Commercial/Thumbs.db` | Not a raster gallery image (.db)
+- `assets/images/project-images/Healthcare/Aspirations Healthcare Portfolio.pdf` | Not a raster gallery image (.pdf)
+- `assets/images/project-images/Healthcare/Healthcare Interiors/Promed Hospital ECR/Cath Lab/Thumbs.db` | Not a raster gallery image (.db)
+- `assets/images/project-images/Healthcare/RELA Hospital Redhills-Video.mp4` | Not a raster gallery image (.mp4)
+- `assets/images/project-images/Office Interiors/First Floor/Thumbs.db` | Not a raster gallery image (.db)
+- `assets/images/project-images/Office Interiors/Ground Floor/Thumbs.db` | Not a raster gallery image (.db)
+- `assets/images/project-images/Office Interiors/Second Floor/Thumbs.db` | Not a raster gallery image (.db)
+- `assets/images/project-images/Residential Interiors/Dr.Masthan Residence-Triplicane/Thumbs.db` | Not a raster gallery image (.db)
+
+## Duplicate Review
+
+- No byte-identical raster images detected (SHA-256).
