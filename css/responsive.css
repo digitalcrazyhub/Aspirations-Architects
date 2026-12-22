@@ -546,6 +546,9 @@
     padding: 6px 14px;
     font-size: 0.85rem;
     flex-shrink: 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   /* Project Gallery Cards Tablet Portrait State */
@@ -622,6 +625,27 @@
 
   .privacy-toc-col {
     position: static;
+  }
+
+  .privacy-content-col,
+  .terms-content-col,
+  .contact-form-col,
+  .contact-info-col {
+    min-width: 0;
+  }
+
+  .privacy-toc-link,
+  .terms-toc-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .privacy-contact-item a,
+  .terms-contact-item a,
+  .contact-link {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .privacy-toc-card {
@@ -1264,6 +1288,10 @@
    Ultra-Small Mobile (320px and below)
    ---------------------------------------------------------------------------- */
 @media screen and (max-width: 320px) {
+  :root {
+    --navbar-height: 64px;
+  }
+
   .hero-headline {
     font-size: 1.45rem;
   }
