@@ -1397,6 +1397,10 @@
     animation: none !important;
   }
 
+  .hero-background-video {
+    display: none !important;
+  }
+
   .hero-slide {
     transition: none !important;
   }
