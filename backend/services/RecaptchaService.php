@@ -47,6 +47,10 @@ class RecaptchaService
         }
 
         if (empty($token)) {
+            if (!Env::isProduction()) {
+                arkitect_app_log('RECAPTCHA', 'Bypassed: Empty token in non-production environment.', ['ip' => $clientIp]);
+                return ['success' => true, 'score' => 1.0, 'error' => null];
+            }
             arkitect_app_log('RECAPTCHA', 'Verification rejected: Empty token submitted.', ['ip' => $clientIp]);
             return ['success' => false, 'score' => 0.0, 'error' => 'Missing reCAPTCHA verification token.'];
         }

@@ -9,6 +9,21 @@
   'use strict';
 
   /**
+   * Resolves the Contact API endpoint for local XAMPP vs production.
+   * Production never falls back to localhost.
+   */
+  function getContactApiUrl() {
+    if (typeof window.ARTECH_CONTACT_API_URL === 'string' && window.ARTECH_CONTACT_API_URL.trim() !== '') {
+      return window.ARTECH_CONTACT_API_URL.trim();
+    }
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return 'http://localhost/arkitect/backend/api/contact.php';
+    }
+    return 'https://api.arkitect.in/backend/api/contact.php';
+  }
+
+  /**
    * Initializes contact page functionality when DOM is ready
    */
   function initContactPage() {
@@ -220,18 +235,11 @@
     }
 
     /**
-     * Validates message requirements
+     * Validates optional message requirements (max 3000 characters when provided)
      */
     function validateMessage() {
+      if (!messageInput) return true;
       const val = messageInput.value.trim();
-      if (!val) {
-        setFieldError(messageInput, 'message-error', 'Please provide details about your project requirements or message.');
-        return false;
-      }
-      if (val.length < 10) {
-        setFieldError(messageInput, 'message-error', 'Please provide at least 10 characters describing your project requirements.');
-        return false;
-      }
       if (val.length > 3000) {
         setFieldError(messageInput, 'message-error', 'Project requirements cannot exceed 3000 characters.');
         return false;
@@ -334,8 +342,11 @@
     /**
      * Form Submit Listener
      */
+    let isSubmitting = false;
+
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
+      if (isSubmitting) return;
       clearStatusMessage();
 
       // Run all client validations
@@ -359,6 +370,7 @@
       }
 
       // Enter loading state
+      isSubmitting = true;
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.classList.add('is-submitting');
@@ -393,7 +405,7 @@
       }
 
       try {
-        const response = await fetch('backend/api/contact.php', {
+        const response = await fetch(getContactApiUrl(), {
           method: 'POST',
           body: formData,
           headers: {
@@ -403,9 +415,15 @@
 
         const result = await response.json().catch(() => null);
 
-        if (response.ok && result && result.success) {
-          // Success State
-          showStatusMessage('success', result.message || 'Thank you for reaching out to Aspirations Architects Engineers. Your enquiry has been received successfully. Our team will review your project requirements and get in touch shortly.');
+        if (response.ok && result && result.success && result.database_saved !== false) {
+          // Success State (DB persisted)
+          const emailInfo = result.email_delivery || {};
+          const defaultMsg =
+            emailInfo.admin_notification === false || emailInfo.customer_acknowledgement === false
+              ? 'Your enquiry has been saved, though automated email delivery encountered a delay. Our team will review your submission.'
+              : 'Thank you for reaching out to Aspirations Architects Engineers. Your enquiry has been received successfully. Our team will review your project requirements and get in touch shortly.';
+
+          showStatusMessage('success', result.message || defaultMsg);
 
           // Reset form fields
           form.reset();
@@ -450,6 +468,7 @@
         showStatusMessage('error', 'Unable to reach the server. Please check your network connection or reach out to us directly at aspirations@arkitect.in or 044 2481 8999.');
       } finally {
         // Restore submit button state
+        isSubmitting = false;
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.classList.remove('is-submitting');

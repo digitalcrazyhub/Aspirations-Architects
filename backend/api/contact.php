@@ -20,7 +20,14 @@ use Arkitect\Services\RecaptchaService;
 use Arkitect\Services\MailService;
 use Arkitect\Services\GoogleSheetsService;
 
-// 1. Enforce POST Method
+// 1. Apply Origin-Allowlisted CORS & Handle Preflight
+Security::applyCorsHeaders(Env::get('CORS_ALLOWED_ORIGINS', ''));
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+// 2. Enforce POST Method
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     Response::methodNotAllowed();
 }
@@ -92,14 +99,26 @@ if (!$recaptchaCheck['success']) {
 
 // 8. MySQL Lead Persistence (Prepared Statements)
 $leadId = false;
+$dbConfigured = false;
 try {
-    $leadId = Database::insertLead($cleanLead, $clientIp, $userAgent);
-    if ($leadId !== false) {
-        arkitect_app_log('LEAD', "Lead successfully stored in database with ID {$leadId}.", ['email' => $cleanLead['email']]);
+    $dbConfigured = Database::getConnection() !== null;
+    if ($dbConfigured) {
+        $leadId = Database::insertLead($cleanLead, $clientIp, $userAgent);
+        if ($leadId !== false) {
+            arkitect_app_log('LEAD', "Lead successfully stored in database with ID {$leadId}.", ['email' => $cleanLead['email']]);
+        }
     }
 } catch (\Throwable $dbException) {
     arkitect_app_log('DATABASE', 'Database persistence error: ' . $dbException->getMessage());
-    // Do not fail completely if database is unconfigured or in maintenance; continue to email
+    Response::serverError(
+        'We could not record your enquiry due to a temporary system issue. Please try again or contact us directly at aspirations@arkitect.in or 044 2481 8999.'
+    );
+}
+
+if ($dbConfigured && $leadId === false) {
+    Response::serverError(
+        'We could not record your enquiry due to a temporary system issue. Please try again or contact us directly at aspirations@arkitect.in or 044 2481 8999.'
+    );
 }
 
 // 9. Dispatch Internal Business Notification Email via PHPMailer
@@ -161,8 +180,38 @@ $auditEntry = [
 ];
 @file_put_contents($logDir . '/enquiries.log', json_encode($auditEntry, JSON_UNESCAPED_SLASHES) . PHP_EOL, FILE_APPEND | LOCK_EX);
 
-// 14. Return Professional Success Response to Client
-// Never disclose database IDs, stack traces, or credentials to the browser
-Response::success(
-    'Thank you for reaching out to Aspirations Architects Engineers. Your enquiry has been received successfully. Our team will review your project requirements and get in touch with you shortly.'
-);
+// 15. Return Accurate Success / Failure Response to Client
+// Never disclose database IDs, SQL errors, file paths, or credentials to the browser
+if ($dbConfigured && $leadId === false) {
+    Response::serverError(
+        'We could not save your enquiry at this time. Please try again or reach out directly to aspirations@arkitect.in or 044 2481 8999.'
+    );
+}
+
+if (!$dbConfigured && !$emailNotificationSent) {
+    Response::serverError(
+        'We were unable to deliver your enquiry at this time. Please reach out directly to aspirations@arkitect.in or 044 2481 8999.'
+    );
+}
+
+$deliveryData = [
+    'database_saved' => ($leadId !== false),
+    'email_delivery' => [
+        'admin_notification'       => $emailNotificationSent,
+        'customer_acknowledgement' => $customerAckSent,
+    ],
+];
+
+if ($emailNotificationSent && $customerAckSent) {
+    Response::success(
+        'Thank you for reaching out to Aspirations Architects Engineers. Your enquiry has been saved and a confirmation email has been sent to your inbox.',
+        $deliveryData
+    );
+}
+
+if (!$emailNotificationSent || !$customerAckSent) {
+    Response::success(
+        'Thank you for reaching out to Aspirations Architects Engineers. Your enquiry has been saved, though automated email confirmation could not be delivered right now. Our team can also be reached at aspirations@arkitect.in or 044 2481 8999.',
+        $deliveryData
+    );
+}

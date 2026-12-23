@@ -2,12 +2,8 @@
 /**
  * ==============================================================================
  * ARTECH DESIGN WEBSITE (Aspirations Architects Engineers)
- * BUSINESS LEAD NOTIFICATION EMAIL TEMPLATE
+ * ADMIN ENQUIRY NOTIFICATION EMAIL TEMPLATE (Template A)
  * File: backend/templates/lead-notification.html.php
- * ==============================================================================
- * Variables available in scope:
- * @var array $lead Lead data (full_name, email, phone, company, service_interested, project_location, message)
- * @var string $submissionTime Formatted date string
  * ==============================================================================
  */
 
@@ -20,112 +16,111 @@ if (!defined('ARKITECT_BACKEND_LOADED')) {
 $fullname  = Security::escapeHtml($lead['full_name']);
 $email     = Security::escapeHtml($lead['email']);
 $phone     = Security::escapeHtml($lead['phone']);
-$company   = !empty($lead['company']) ? Security::escapeHtml($lead['company']) : '<em>Not specified</em>';
+$phoneHref = preg_replace('/[^0-9+]/', '', (string)$lead['phone']);
+$company   = !empty($lead['company']) ? Security::escapeHtml($lead['company']) : '';
 $service   = Security::escapeHtml($lead['service_interested']);
 $location  = Security::escapeHtml($lead['project_location']);
-$message   = nl2br(Security::escapeHtml($lead['message']));
+$rawMsg    = trim((string)($lead['message'] ?? ''));
+$message   = $rawMsg !== '' ? nl2br(Security::escapeHtml($rawMsg)) : '<em style="color:#77736F;">No project requirements provided.</em>';
 $timeStr   = Security::escapeHtml($submissionTime ?? date('d M Y, h:i A T'));
+$replySubj = rawurlencode('Re: Your Architectural Enquiry – Aspirations Architects Engineers');
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Website Enquiry | Artech Design</title>
-  <style>
-    body { margin: 0; padding: 0; background-color: #FBF9F5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #1F1E1D; -webkit-font-smoothing: antialiased; }
-    table { border-collapse: collapse; width: 100%; }
-    .wrapper { width: 100%; table-layout: fixed; background-color: #FBF9F5; padding: 32px 16px; }
-    .main-card { max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #DDD7CD; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(31, 30, 29, 0.04); }
-    .header { background-color: #1F1E1D; padding: 28px 32px; border-bottom: 3px solid #6C4E31; text-align: left; }
-    .brand-title { color: #FFFFFF; font-size: 20px; font-weight: 700; letter-spacing: 0.04em; margin: 0; text-transform: uppercase; }
-    .brand-sub { color: #DDD7CD; font-size: 12px; margin: 4px 0 0 0; letter-spacing: 0.02em; }
-    .content { padding: 32px; }
-    .heading { font-size: 18px; font-weight: 700; color: #1F1E1D; margin: 0 0 16px 0; border-bottom: 1px solid #EBE7E0; padding-bottom: 12px; }
-    .intro-text { font-size: 14px; line-height: 1.6; color: #4A4846; margin: 0 0 24px 0; }
-    .data-table { width: 100%; margin-bottom: 24px; border-collapse: separate; border-spacing: 0; }
-    .data-table tr td { padding: 10px 12px; font-size: 14px; line-height: 1.5; border-bottom: 1px solid #F5EBE1; }
-    .data-table tr:last-child td { border-bottom: none; }
-    .data-label { width: 38%; font-weight: 600; color: #6C4E31; vertical-align: top; background-color: #FBF9F5; }
-    .data-value { width: 62%; color: #1F1E1D; vertical-align: top; background-color: #FFFFFF; }
-    .message-box { background-color: #FBF9F5; border-left: 3px solid #6C4E31; padding: 16px 20px; margin-top: 16px; margin-bottom: 24px; border-radius: 0 6px 6px 0; font-size: 14px; line-height: 1.6; color: #1F1E1D; }
-    .footer { background-color: #F5EBE1; padding: 24px 32px; text-align: center; border-top: 1px solid #DDD7CD; font-size: 12px; line-height: 1.6; color: #4A4846; }
-    .footer strong { color: #1F1E1D; }
-    .footer a { color: #6C4E31; text-decoration: underline; }
-  </style>
+  <title>New Website Enquiry – <?= $fullname ?></title>
 </head>
-<body>
-  <div class="wrapper">
-    <table role="presentation" class="main-card">
-      <!-- Email Header -->
-      <tr>
-        <td class="header">
-          <div class="brand-title">Artech Design</div>
-          <div class="brand-sub">Aspirations Architects Engineers &bull; Est. 1990</div>
-        </td>
-      </tr>
+<body style="margin:0; padding:0; background-color:#F6F4F5; font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; color:#2C2C2A; -webkit-font-smoothing:antialiased;">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%; background-color:#F6F4F5; border-collapse:collapse;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:100%; max-width:600px; background-color:#FFFFFF; border:1px solid #DCD7D2; border-radius:8px; overflow:hidden; border-collapse:collapse;">
+          <!-- Brand Header -->
+          <tr>
+            <td style="background-color:#2C2C2A; padding:28px 32px; border-bottom:4px solid #6C4E36; text-align:left;">
+              <div style="color:#FFFFFF; font-size:20px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin:0;">Artech Design</div>
+              <div style="color:#DCD7D2; font-size:12px; letter-spacing:0.03em; margin:6px 0 0 0;">Aspirations Architects Engineers &bull; Est. 1990</div>
+            </td>
+          </tr>
 
-      <!-- Email Content -->
-      <tr>
-        <td class="content">
-          <h1 class="heading">New Website Architectural Enquiry</h1>
-          <p class="intro-text">
-            A new project enquiry has been submitted through the official website contact form at arkitect.in. The submitted details are summarized below:
-          </p>
+          <!-- Main Content -->
+          <tr>
+            <td style="padding:32px;">
+              <h1 style="margin:0 0 12px 0; font-size:20px; line-height:1.3; font-weight:700; color:#2C2C2A; border-bottom:1px solid #DCD7D2; padding-bottom:12px;">
+                New Project Enquiry Received
+              </h1>
+              <p style="margin:0 0 24px 0; font-size:14px; line-height:1.65; color:#77736F;">
+                A prospective client submitted an architectural enquiry via the website contact form. Review the customer and project details below.
+              </p>
 
-          <table role="presentation" class="data-table">
-            <tr>
-              <td class="data-label">Client Name:</td>
-              <td class="data-value"><strong><?= $fullname ?></strong></td>
-            </tr>
-            <tr>
-              <td class="data-label">Email Address:</td>
-              <td class="data-value"><a href="mailto:<?= $email ?>" style="color: #6C4E31; text-decoration: underline;"><?= $email ?></a></td>
-            </tr>
-            <tr>
-              <td class="data-label">Phone Number:</td>
-              <td class="data-value"><a href="tel:<?= preg_replace('/[^0-9+]/', '', $lead['phone']) ?>" style="color: #1F1E1D; text-decoration: none;"><?= $phone ?></a></td>
-            </tr>
-            <tr>
-              <td class="data-label">Company / Organisation:</td>
-              <td class="data-value"><?= $company ?></td>
-            </tr>
-            <tr>
-              <td class="data-label">Service of Interest:</td>
-              <td class="data-value"><strong><?= $service ?> Architecture</strong></td>
-            </tr>
-            <tr>
-              <td class="data-label">Project Location:</td>
-              <td class="data-value"><?= $location ?></td>
-            </tr>
-            <tr>
-              <td class="data-label">Submission Date &amp; Time:</td>
-              <td class="data-value"><?= $timeStr ?></td>
-            </tr>
-          </table>
+              <!-- Customer & Project Details Table -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%; border-collapse:collapse; border:1px solid #DCD7D2; margin-bottom:24px;">
+                <tr>
+                  <td width="38%" style="width:38%; padding:11px 14px; font-size:13px; font-weight:600; color:#6C4E36; background-color:#F6F4F5; border-bottom:1px solid #DCD7D2; vertical-align:top;">Customer Name</td>
+                  <td width="62%" style="width:62%; padding:11px 14px; font-size:14px; font-weight:600; color:#2C2C2A; background-color:#FFFFFF; border-bottom:1px solid #DCD7D2; vertical-align:top;"><?= $fullname ?></td>
+                </tr>
+                <tr>
+                  <td style="padding:11px 14px; font-size:13px; font-weight:600; color:#6C4E36; background-color:#F6F4F5; border-bottom:1px solid #DCD7D2; vertical-align:top;">Email Address</td>
+                  <td style="padding:11px 14px; font-size:14px; color:#2C2C2A; background-color:#FFFFFF; border-bottom:1px solid #DCD7D2; vertical-align:top;"><a href="mailto:<?= $email ?>" style="color:#6C4E36; text-decoration:underline;"><?= $email ?></a></td>
+                </tr>
+                <tr>
+                  <td style="padding:11px 14px; font-size:13px; font-weight:600; color:#6C4E36; background-color:#F6F4F5; border-bottom:1px solid #DCD7D2; vertical-align:top;">Phone Number</td>
+                  <td style="padding:11px 14px; font-size:14px; color:#2C2C2A; background-color:#FFFFFF; border-bottom:1px solid #DCD7D2; vertical-align:top;"><a href="tel:<?= $phoneHref ?>" style="color:#2C2C2A; text-decoration:none;"><?= $phone ?></a></td>
+                </tr>
+                <?php if ($company !== ''): ?>
+                <tr>
+                  <td style="padding:11px 14px; font-size:13px; font-weight:600; color:#6C4E36; background-color:#F6F4F5; border-bottom:1px solid #DCD7D2; vertical-align:top;">Company / Organisation</td>
+                  <td style="padding:11px 14px; font-size:14px; color:#2C2C2A; background-color:#FFFFFF; border-bottom:1px solid #DCD7D2; vertical-align:top;"><?= $company ?></td>
+                </tr>
+                <?php endif; ?>
+                <tr>
+                  <td style="padding:11px 14px; font-size:13px; font-weight:600; color:#6C4E36; background-color:#F6F4F5; border-bottom:1px solid #DCD7D2; vertical-align:top;">Service Category</td>
+                  <td style="padding:11px 14px; font-size:14px; font-weight:600; color:#2C2C2A; background-color:#FFFFFF; border-bottom:1px solid #DCD7D2; vertical-align:top;"><?= $service ?> Architecture</td>
+                </tr>
+                <tr>
+                  <td style="padding:11px 14px; font-size:13px; font-weight:600; color:#6C4E36; background-color:#F6F4F5; border-bottom:1px solid #DCD7D2; vertical-align:top;">Project Location</td>
+                  <td style="padding:11px 14px; font-size:14px; color:#2C2C2A; background-color:#FFFFFF; border-bottom:1px solid #DCD7D2; vertical-align:top;"><?= $location ?></td>
+                </tr>
+                <tr>
+                  <td style="padding:11px 14px; font-size:13px; font-weight:600; color:#6C4E36; background-color:#F6F4F5; vertical-align:top;">Submitted On</td>
+                  <td style="padding:11px 14px; font-size:14px; color:#2C2C2A; background-color:#FFFFFF; vertical-align:top;"><?= $timeStr ?></td>
+                </tr>
+              </table>
 
-          <div style="font-weight: 600; font-size: 14px; color: #1F1E1D; margin-bottom: 6px;">
-            Project Requirements / Message:
-          </div>
-          <div class="message-box">
-            <?= $message ?>
-          </div>
+              <!-- Project Requirements -->
+              <div style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#6C4E36; margin:0 0 8px 0;">
+                Project Requirements / Message
+              </div>
+              <div style="background-color:#F6F4F5; border:1px solid #DCD7D2; border-left:4px solid #6C4E36; padding:16px 18px; margin:0 0 28px 0; font-size:14px; line-height:1.65; color:#2C2C2A;">
+                <?= $message ?>
+              </div>
 
-          <p style="font-size: 12px; color: #4A4846; margin: 16px 0 0 0; line-height: 1.5;">
-            <em>Note: This message was generated automatically from the website enquiry dispatch system. You can reply directly to this email to contact <?= $fullname ?> (<a href="mailto:<?= $email ?>" style="color: #6C4E31;"><?= $email ?></a>).</em>
-          </p>
-        </td>
-      </tr>
+              <!-- Reply CTA -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                <tr>
+                  <td align="center" style="background-color:#6C4E36; border-radius:6px;">
+                    <a href="mailto:<?= $email ?>?subject=<?= $replySubj ?>" style="display:inline-block; padding:12px 24px; font-size:14px; font-weight:600; color:#FFFFFF; text-decoration:none; letter-spacing:0.02em;">
+                      Reply to <?= $fullname ?>
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
 
-      <!-- Email Footer -->
-      <tr>
-        <td class="footer">
-          <strong>Aspirations Architects Engineers</strong> (Artech Design)<br>
-          New No. 17, Old No. 5, 1st Floor, Aryagowder Road, West Mambalam, Chennai – 600 033.<br>
-          Telephone: 044 2481 8999 &bull; Email: <a href="mailto:aspirations@arkitect.in">aspirations@arkitect.in</a> &bull; Web: <a href="https://arkitect.in">arkitect.in</a>
-        </td>
-      </tr>
-    </table>
-  </div>
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#F6F4F5; padding:22px 32px; border-top:1px solid #DCD7D2; text-align:center; font-size:12px; line-height:1.65; color:#77736F;">
+              <strong style="color:#2C2C2A;">Aspirations Architects Engineers</strong> (Artech Design) &bull; Est. 1990<br>
+              New No. 17, Old No. 5, 1st Floor, Aryagowder Road, West Mambalam, Chennai &ndash; 600 033, Tamil Nadu, India.<br>
+              Phone: 044 2481 8999 &bull; Email: <a href="mailto:aspirations@arkitect.in" style="color:#6C4E36; text-decoration:underline;">aspirations@arkitect.in</a> &bull; <a href="https://arkitect.in" style="color:#6C4E36; text-decoration:underline;">arkitect.in</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
 </html>

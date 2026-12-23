@@ -22,6 +22,74 @@ if (!defined('ARKITECT_BACKEND_LOADED')) {
 class MailService
 {
     /**
+     * Resolves the configured admin recipient email, honoring test mode when enabled.
+     */
+    public static function getAdminRecipientEmail(): string
+    {
+        $testMode = Env::getBool('MAIL_TEST_MODE', false);
+        $testRecipient = trim((string)Env::get('MAIL_TEST_RECIPIENT', ''));
+        if ($testMode && $testRecipient !== '') {
+            return $testRecipient;
+        }
+
+        return Env::get(
+            'MAIL_ADMIN_ADDRESS',
+            Env::get('LEAD_NOTIFICATION_EMAIL', Env::get('CONTACT_RECEIVER_EMAIL', 'aspirations@arkitect.in'))
+        );
+    }
+
+    /**
+     * Tests SMTP connectivity and authentication without dispatching an email.
+     *
+     * @return array{success:bool, host:string, port:int, encryption:string, error:string}
+     */
+    public static function testSmtpConnection(): array
+    {
+        if (!class_exists('PHPMailer\PHPMailer\PHPMailer')) {
+            return ['success' => false, 'host' => '', 'port' => 0, 'encryption' => '', 'error' => 'PHPMailer not installed.'];
+        }
+
+        $host     = Env::get('MAIL_HOST', Env::get('SMTP_HOST', ''));
+        $port     = Env::getInt('MAIL_PORT', Env::getInt('SMTP_PORT', 587));
+        $secure   = strtolower((string)Env::get('MAIL_ENCRYPTION', Env::get('SMTP_SECURE', 'tls')));
+        $username = Env::get('MAIL_USERNAME', Env::get('SMTP_USER', ''));
+        $password = Env::get('MAIL_PASSWORD', Env::get('SMTP_PASS', ''));
+
+        if (empty($host) || empty($username)) {
+            return ['success' => false, 'host' => $host, 'port' => $port, 'encryption' => $secure, 'error' => 'SMTP host or username missing.'];
+        }
+
+        $mail = new PHPMailer(true);
+        try {
+            $mail->isSMTP();
+            $mail->Host     = $host;
+            $mail->SMTPAuth = true;
+            $mail->Username = $username;
+            $mail->Password = $password;
+            $mail->Port     = $port;
+            $mail->Timeout  = 10;
+
+            if ($secure === 'ssl') {
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+            } elseif ($secure === 'tls') {
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            } else {
+                $mail->SMTPSecure = '';
+                $mail->SMTPAutoTLS = false;
+            }
+
+            $connected = $mail->smtpConnect();
+            if ($connected) {
+                $mail->smtpClose();
+                return ['success' => true, 'host' => $host, 'port' => $port, 'encryption' => $secure, 'error' => ''];
+            }
+            return ['success' => false, 'host' => $host, 'port' => $port, 'encryption' => $secure, 'error' => 'SMTP connect returned false.'];
+        } catch (Throwable $e) {
+            return ['success' => false, 'host' => $host, 'port' => $port, 'encryption' => $secure, 'error' => $e->getMessage()];
+        }
+    }
+
+    /**
      * Sends the internal business lead notification to the studio inbox.
      *
      * @param array $lead Validated lead data
@@ -29,8 +97,9 @@ class MailService
      */
     public static function sendLeadNotification(array $lead): bool
     {
-        $recipientEmail = Env::get('LEAD_NOTIFICATION_EMAIL', Env::get('CONTACT_RECEIVER_EMAIL', 'aspirations@arkitect.in'));
-        $subject        = 'New Website Enquiry | Artech Design';
+        $recipientEmail = self::getAdminRecipientEmail();
+        $cleanName      = Security::preventEmailHeaderInjection((string)($lead['full_name'] ?? 'Website Visitor'));
+        $subject        = 'New Website Enquiry – ' . $cleanName;
         $submissionTime = date('d M Y, h:i A T');
 
         // Render HTML Email Template
@@ -44,7 +113,7 @@ class MailService
 
         return self::dispatchMail(
             $recipientEmail,
-            'Artech Design Studio Office',
+            'Aspirations Architects Engineers',
             $subject,
             $htmlBody,
             $plainText,
@@ -61,7 +130,7 @@ class MailService
      */
     public static function sendCustomerAcknowledgement(array $lead): bool
     {
-        $subject        = 'Thank You for Contacting Artech Design';
+        $subject        = 'Thank You for Contacting Aspirations Architects Engineers';
         $submissionTime = date('d M Y, h:i A T');
 
         // Render HTML Email Template
@@ -71,9 +140,9 @@ class MailService
         );
 
         // Generate Plain-Text Alternative
-        $plainText = self::generateCustomerAcknowledgementPlainText($lead);
+        $plainText = self::generateCustomerAcknowledgementPlainText($lead, $submissionTime);
 
-        $replyToEmail = Env::get('MAIL_REPLY_TO_ADDRESS', Env::get('LEAD_NOTIFICATION_EMAIL', 'aspirations@arkitect.in'));
+        $replyToEmail = Env::get('MAIL_REPLY_TO_ADDRESS', self::getAdminRecipientEmail());
 
         return self::dispatchMail(
             $lead['email'],
@@ -82,7 +151,7 @@ class MailService
             $htmlBody,
             $plainText,
             $replyToEmail,
-            'Artech Design'
+            'Aspirations Architects Engineers'
         );
     }
 
@@ -110,8 +179,8 @@ class MailService
         $username = Env::get('MAIL_USERNAME', Env::get('SMTP_USER', ''));
         $password = Env::get('MAIL_PASSWORD', Env::get('SMTP_PASS', ''));
 
-        $fromAddress = Env::get('MAIL_FROM_ADDRESS', Env::get('SMTP_FROM_EMAIL', 'noreply@arkitect.in'));
-        $fromName    = Env::get('MAIL_FROM_NAME', Env::get('SMTP_FROM_NAME', 'Artech Design'));
+        $fromAddress = Env::get('MAIL_FROM_ADDRESS', Env::get('SMTP_FROM_EMAIL', $username));
+        $fromName    = Env::get('MAIL_FROM_NAME', Env::get('SMTP_FROM_NAME', 'Aspirations Architects Engineers'));
 
         // If no SMTP host is configured, log notice and skip live transmission
         if (empty($host) || empty($username)) {
@@ -208,48 +277,53 @@ class MailService
     {
         $lines = [
             "ARTECH DESIGN (Aspirations Architects Engineers)",
-            "NEW WEBSITE ARCHITECTURAL ENQUIRY",
+            "NEW PROJECT ENQUIRY RECEIVED",
             str_repeat('=', 50),
-            "Full Name: " . $lead['full_name'],
+            "Customer Name: " . $lead['full_name'],
             "Email: " . $lead['email'],
             "Phone: " . $lead['phone'],
-            "Company: " . ($lead['company'] ?: 'Not specified'),
-            "Service of Interest: " . $lead['service_interested'] . " Architecture",
+        ];
+        if (!empty($lead['company'])) {
+            $lines[] = "Company: " . $lead['company'];
+        }
+        $lines = array_merge($lines, [
+            "Service Category: " . $lead['service_interested'] . " Architecture",
             "Project Location: " . $lead['project_location'],
-            "Submission Date: " . $timeStr,
+            "Submitted On: " . $timeStr,
             str_repeat('-', 50),
             "PROJECT REQUIREMENTS / MESSAGE:",
-            $lead['message'],
+            trim((string)($lead['message'] ?? '')) !== '' ? $lead['message'] : 'No project requirements provided.',
             str_repeat('=', 50),
-            "Studio Office: New No. 17, Old No. 5, 1st Floor, Aryagowder Road, West Mambalam, Chennai – 600 033.",
+            "Studio Office: New No. 17, Old No. 5, 1st Floor, Aryagowder Road, West Mambalam, Chennai - 600 033, Tamil Nadu, India.",
             "Phone: 044 2481 8999 | Email: aspirations@arkitect.in"
-        ];
+        ]);
         return implode("\n", $lines);
     }
 
     /**
      * Generates a plain-text version for the customer acknowledgement.
      */
-    private static function generateCustomerAcknowledgementPlainText(array $lead): string
+    private static function generateCustomerAcknowledgementPlainText(array $lead, string $timeStr = ''): string
     {
         $lines = [
             "ARTECH DESIGN (Aspirations Architects Engineers)",
-            "THANK YOU FOR CONTACTING ARTECH DESIGN",
+            "THANK YOU FOR YOUR ENQUIRY",
             str_repeat('=', 50),
             "Dear " . $lead['full_name'] . ",",
             "",
-            "Thank you for reaching out to Artech Design. We have received your enquiry and appreciate your interest in our architectural services. Our team will review the information you provided and follow up as appropriate.",
+            "Thank you for contacting Aspirations Architects Engineers. We confirm that your architectural enquiry has been received. Our team will review your project requirements and get in touch with you.",
             "",
-            "ENQUIRY SUMMARY:",
-            "- Service of Interest: " . $lead['service_interested'] . " Architecture",
+            "SUBMITTED ENQUIRY SUMMARY:",
+            "- Service Category: " . $lead['service_interested'] . " Architecture",
             "- Project Location: " . $lead['project_location'],
+            "- Received On: " . ($timeStr ?: date('d M Y, h:i A T')),
             "",
-            "If you have additional drawings or site information to share, you may email us directly at aspirations@arkitect.in or call 044 2481 8999.",
+            "If you have additional site details, drawings, or reference documents to share, please reply to this email or contact our studio office directly.",
             "",
-            "Warm regards,",
-            "Principal Design Team",
-            "Artech Design | Aspirations Architects Engineers",
-            "New No. 17, Old No. 5, 1st Floor, Aryagowder Road, West Mambalam, Chennai – 600 033."
+            "Studio Contact Information:",
+            "Aspirations Architects Engineers (Established 1990)",
+            "New No. 17, Old No. 5, 1st Floor, Aryagowder Road, West Mambalam, Chennai - 600 033, Tamil Nadu, India.",
+            "Phone: 044 2481 8999 | Email: aspirations@arkitect.in"
         ];
         return implode("\n", $lines);
     }

@@ -128,4 +128,42 @@ class Security
         }
         return str_repeat('*', max(4, $len - $visibleEndChars)) . substr($secret, -$visibleEndChars);
     }
+
+    /**
+     * Applies strict origin-allowlisted CORS headers for local XAMPP and approved production origins.
+     * Never uses wildcard '*' when an origin is validated.
+     */
+    public static function applyCorsHeaders(string $extraAllowedOrigins = ''): void
+    {
+        $origin = trim((string)($_SERVER['HTTP_ORIGIN'] ?? ''));
+        if ($origin === '') {
+            return;
+        }
+
+        $allowed = [
+            'https://aspirations-architects.vercel.app',
+            'https://arkitect.in',
+            'https://www.arkitect.in',
+        ];
+
+        if ($extraAllowedOrigins !== '') {
+            foreach (explode(',', $extraAllowedOrigins) as $item) {
+                $item = trim($item);
+                if ($item !== '') {
+                    $allowed[] = rtrim($item, '/');
+                }
+            }
+        }
+
+        $isLocalOrigin = (bool)preg_match('#^https?://(localhost|127\.0\.0\.1)(:\d+)?$#i', $origin);
+        $isAllowed = $isLocalOrigin || in_array(rtrim($origin, '/'), $allowed, true);
+
+        if ($isAllowed) {
+            header("Access-Control-Allow-Origin: {$origin}");
+            header('Vary: Origin');
+            header('Access-Control-Allow-Methods: POST, OPTIONS');
+            header('Access-Control-Allow-Headers: Content-Type, Accept');
+            header('Access-Control-Max-Age: 86400');
+        }
+    }
 }

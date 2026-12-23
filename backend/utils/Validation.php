@@ -108,12 +108,8 @@ class Validation
             $errors['location'] = 'Project location cannot exceed 120 characters.';
         }
 
-        // Validation Rule 7: Project Requirements / Message
-        if ($message === '') {
-            $errors['message'] = 'Please provide details about your project requirements or message.';
-        } elseif (mb_strlen($message) < 10) {
-            $errors['message'] = 'Please provide at least 10 characters describing your project requirements.';
-        } elseif (mb_strlen($message) > 3000) {
+        // Validation Rule 7: Project Requirements / Message (Optional, max 3000 when provided)
+        if ($message !== '' && mb_strlen($message) > 3000) {
             $errors['message'] = 'Project requirements cannot exceed 3000 characters.';
         }
 
