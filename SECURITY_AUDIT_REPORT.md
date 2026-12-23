@@ -50,3 +50,10 @@
 - **File:** `backend/api/contact.php` (lines 144–160)
 - **Evidence:** Each submission appends full plaintext PII (`ip`, `full_name`, `email`, `phone`, `company`, `service`, `location`) to `backend/logs/enquiries.log` with no rotation, TTL purge, or masking.
 - **Recommendation:** Implement automated log rotation/retention limits (e.g., 30–90 days) or mask PII fields in flat-file logs since leads are already stored in MySQL (`enquiries` table).
+
+
+### SEC-006 — Credential Security, reCAPTCHA v3 & Private File Access Audit (2026-12-23)
+- **Frontend & API Responses:** Zero secret keys (`RECAPTCHA_V3_SECRET_KEY`, `MAIL_PASSWORD`, `DB_PASSWORD`), SQL errors, stack traces, or server paths exposed in `contact.html`, `js/contact.js`, CSS, or `backend/api/contact.php` JSON responses.
+- **reCAPTCHA v3 Key Pairing & Fail-Closed:** Public `RECAPTCHA_V3_SITE_KEY` in `contact.html` matches `.env` (`SITE_KEY_MATCH=yes`, `SECRET_KEY_SET=yes`); `RECAPTCHA_V3_SECRET_KEY` remains exclusively in `.env`; `RecaptchaService::verify()` fails closed in `APP_ENV=production` (`PROD_FAIL_CLOSED=yes`) while preserving the `APP_ENV=development` bypass.
+- **Apache Private File Blocking (`http://localhost/arkitect`):** Verified `HTTP 403 Forbidden` on `/.env`, `/.env.example`, `/backend/config/bootstrap.php`, `/backend/logs/app.log`, `/backend/logs/enquiries.log`, and `/backend/utils/Security.php`.
+- **Git History / `.env.example` Finding:** Local `.env.example` was sanitized to placeholders, but `git grep` flagged a previously committed SMTP password in `HEAD` (`.env.example:31`). Commit/push the sanitized `.env.example` and rotate any previously committed credential.
